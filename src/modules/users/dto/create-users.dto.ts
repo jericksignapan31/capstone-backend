@@ -75,10 +75,12 @@ export class CreateUserDto {
   @IsOptional()
   profilePicture?: string;
 
+  @ApiProperty()
   @IsString()
   @IsNotEmpty()
   department: string;
 
+  @ApiProperty()
   @IsString()
   @IsNotEmpty()
   campus: string;
