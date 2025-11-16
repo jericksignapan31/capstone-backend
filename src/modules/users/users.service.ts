@@ -17,6 +17,12 @@ export class UsersService {
     return this.userRepository.findOneBy({ userId });
   }
 
+  async findOneByEmail(email: string): Promise<User | null> {
+    return this.userRepository.findOne({
+      where: { email },
+    });
+  }
+
   async create(userData: Partial<User>): Promise<User> {
     const user = this.userRepository.create(userData);
     return this.userRepository.save(user);
