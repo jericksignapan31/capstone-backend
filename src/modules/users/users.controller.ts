@@ -18,7 +18,8 @@ import { CampusGuard } from '../../common/guards/campus.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Role } from './enum/role.enum';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('users')
 @UseGuards(AuthGuard, RolesGuard, CampusGuard)
 export class UsersController {
