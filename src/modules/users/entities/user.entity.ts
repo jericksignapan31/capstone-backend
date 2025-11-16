@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Role } from '../enum/role.enum';
 
 @Entity('users')
 export class User {
@@ -47,8 +48,11 @@ export class User {
   @Column('text', { nullable: true })
   contactNumber?: string;
 
-  @Column('text')
-  role: string;
+  @Column({
+    type: 'enum',
+    enum: Role,
+  })
+  role: Role;
 
   @Column('text')
   department: string;

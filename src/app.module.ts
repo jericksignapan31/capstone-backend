@@ -4,9 +4,8 @@ import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from './db/database.module';
 import { UsersModule } from './modules/users/users.module';
-import { UsersController } from './modules/users/users.controller';
+import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
-
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -14,9 +13,10 @@ import { AuthModule } from './modules/auth/auth.module';
     }),
     DatabaseModule,
     UsersModule,
+    AuditModule,
     AuthModule,
   ],
-  controllers: [AppController, UsersController],
+  controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}

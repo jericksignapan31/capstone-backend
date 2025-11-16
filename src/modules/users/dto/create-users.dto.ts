@@ -6,8 +6,10 @@ import {
   IsBoolean,
   IsDate,
   IsPhoneNumber,
+  IsEnum,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { Role } from '../enum/role.enum';
 
 export class CreateUserDto {
   @ApiProperty()
@@ -66,10 +68,10 @@ export class CreateUserDto {
   @IsOptional()
   contactNumber?: string;
 
-  @ApiProperty()
-  @IsString()
+  @ApiProperty({ enum: Role })
+  @IsEnum(Role)
   @IsNotEmpty()
-  role: string;
+  role: Role;
 
   @ApiProperty()
   @IsOptional()
